@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Encripti</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="header">
+    <img src="logo_icon.png" alt="Encripti Logo" class="logo-icon">
+    <button id="settingsBtn">⚙️</button>
+</div>
+<h1 class="app-title">Encripti</h1>
+<h2 class="details">Securely encrypt and decrypt your files with AES-256-GCM</h2>
+
+<div class="tabs">
+    <div class="tab encrypt active" id="encryptTab">Encrypt</div>
+    <div class="tab decrypt" id="decryptTab">Decrypt</div>
+</div>
+
+<div id="autoStatus">Auto download is on</div>
+
+<div class="container">
+    <input type="file" id="fileInput" style="display:none;" multiple>
+    <button id="addFileBtn" class="process-btn">+ Add File</button>
+    <div class="file-list" id="fileList"></div>
+
+    <input type="password" id="password" placeholder="Enter password">
+    <button id="processBtn" class="process-btn encrypt-active">Encrypt All</button>
+
+    <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+    <div id="status"></div>
+</div>
+
+<div id="settingsPanel">
+    <div class="inner">
+        <span class="closeSettings" id="closeSettings">×</span>
+        <h2>Settings</h2>
+
+        <div class="setting-item">
+            <span>Auto Download</span>
+            <div id="autoDownloadToggle" class="toggle-switch active"></div>
+        </div>
+
+        <div class="setting-item">
+            <span>Dark Mode</span>
+            <div id="darkModeToggle" class="toggle-switch"></div>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

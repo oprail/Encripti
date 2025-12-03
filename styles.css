@@ -1,0 +1,370 @@
+/* ==========================
+   BASE STYLES
+========================== */
+body {
+    font-family: 'Roboto', sans-serif;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow-x: hidden;
+    background: #DBF9B8;
+    color: #333;
+}
+
+body.dark-mode {
+    background: #121212;
+    color: #eee;
+}
+
+/* ==========================
+   HEADER
+========================== */
+
+/* Logo in header */
+.logo-icon {
+    height: 40px;       /* adjust size */
+    width: 40px;        /* keep square */
+    object-fit: contain;
+    margin-right: 10px; /* spacing from settings button */
+}
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 90%;
+    height: 50px;
+    padding: 0 15px;
+    background: inherit;
+    position: relative;
+    z-index: 10;
+}
+
+#settingsBtn {
+    background: none;
+    border: none;
+    font-size: 1.6em;
+    cursor: pointer;
+    color: inherit;
+}
+
+/* ==========================
+   TITLES & DETAILS
+========================== */
+h1 {
+    font-size: 1.2em;
+}
+
+.details {
+    font-size: 0.7em;
+    text-align: center;
+    width: 80%;
+    margin: 0;
+}
+
+/* ==========================
+   TABS
+========================== */
+.tabs {
+    display: flex;
+    margin: 20px 0 5px;
+    border-radius: 12px;
+    overflow: hidden;
+    width: 90%;
+    max-width: 600px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.tab {
+    flex: 1;
+    text-align: center;
+    padding: 14px 0;
+    cursor: pointer;
+    transition: 0.2s;
+    font-weight: bold;
+    color: white;
+    user-select: none;
+}
+
+.tab.encrypt { background: #4C6085; }
+.tab.decrypt { background: #745C97; }
+
+.tab.active {
+    box-shadow: inset 0 -4px 0 currentColor;
+}
+
+/* ==========================
+   AUTO DOWNLOAD STATUS
+========================== */
+#autoStatus {
+    font-size: 0.85em;
+    margin-bottom: 10px;
+    color: #555;
+}
+body.dark-mode #autoStatus { color: #ccc; }
+
+/* ==========================
+   MAIN CONTAINER
+========================== */
+.container {
+    background: #87A878;
+    padding: 25px 20px;
+    border-radius: 15px;
+    box-shadow: 0 12px 25px rgba(0,0,0,0.08);
+    max-width: 600px;
+    width: 80%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+body.dark-mode .container {
+    background: #1e1e1e;
+    box-shadow: 0 12px 25px rgba(0,0,0,0.5);
+}
+
+/* ==========================
+   BUTTONS
+========================== */
+button.process-btn {
+    padding: 14px;
+    margin: 12px 0;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 1em;
+    width: 100%;
+    background: #E0E1E9;
+    transition: 0.2s;
+}
+
+#addFileBtn {
+    background: #061A40;
+    color: white;
+}
+
+.process-btn.encrypt-active {
+    background: #DDFDFE;
+    color: #000;
+}
+
+.process-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 12px rgba(0,0,0,0.15);
+}
+
+.process-btn:active {
+    transform: translateY(1px);
+    box-shadow: 0 3px 5px rgba(0,0,0,0.1);
+}
+
+/* ==========================
+   INPUTS
+========================== */
+input[type="password"] {
+    width: 95%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 12px;
+    border: 1px solid #b0bec5;
+    font-size: 1em;
+    outline: none;
+    background: #C7EFCF;
+    color: blue;
+}
+
+input[type="password"]:focus {
+    border-color: #26a69a;
+    box-shadow: 0 0 5px rgba(38,166,154,0.3);
+}
+
+/* ==========================
+   FILE LIST & ITEMS
+========================== */
+.file-list, #status {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto 12px;
+}
+
+.file-item, .result-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: #f1f8e9;
+    padding: 12px 15px;
+    border-radius: 12px;
+    margin: 8px 0;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    width: 100%;
+    box-sizing: border-box;
+}
+
+body.dark-mode .file-item, body.dark-mode .result-item {
+    background: #2a2a2a;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.5);
+    color: #eee;
+}
+
+/* ==========================
+   FILE NAMES
+========================== */
+.file-name {
+    flex: 1;
+    min-width: 0;
+    font-size: 0.85em;
+    overflow-x: auto;
+    white-space: nowrap;
+    padding-right: 5px;
+}
+
+.file-name::-webkit-scrollbar {
+    height: 6px;
+}
+.file-name::-webkit-scrollbar-thumb {
+    background: rgba(0,0,0,0.2);
+    border-radius: 3px;
+}
+.file-name::-webkit-scrollbar-track {
+    background: rgba(0,0,0,0.05);
+}
+
+/* ==========================
+   REMOVE & DOWNLOAD BUTTONS
+========================== */
+.remove-btn {
+    background: #ef5350;
+    padding: 5px 12px;
+    font-size: 0.85em;
+    border-radius: 8px;
+    border: none;
+    color: white;
+    cursor: pointer;
+}
+.remove-btn:hover { background: #e53935; }
+
+.download-btn {
+    background: #42a5f5;
+    color: white;
+    padding: 6px 14px;
+    font-size: 0.85em;
+    border-radius: 8px;
+    cursor: pointer;
+}
+.download-btn:hover { background: #1e88e5; }
+
+/* ==========================
+   PROGRESS BAR
+========================== */
+.progress {
+    width: 100%;
+    background: #cfd8dc;
+    height: 14px;
+    margin: 15px 0;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+body.dark-mode .progress { background: #555; }
+
+.progress-bar {
+    width: 0%;
+    height: 100%;
+    background: #26a69a;
+    transition: width 0.3s;
+}
+
+/* ==========================
+   SETTINGS PANEL
+========================== */
+#settingsPanel {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 96%;
+    height: 94%;
+    background: #DBF9B8;
+    display: none;
+    flex-direction: column;
+    overflow-y: auto;
+    z-index: 1000;
+}
+
+body.dark-mode #settingsPanel { background: rgba(20,20,20,0.97); }
+
+#settingsPanel .inner {
+    max-width: 300px;
+    width: 90%;
+    margin: 40px auto;
+    background: #87A878;
+    border-radius: 16px;
+    padding: 10px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+body.dark-mode #settingsPanel .inner {
+    background: #2a2a2a;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    color: #eee;
+}
+
+.closeSettings {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 1.8em;
+    cursor: pointer;
+    color: inherit;
+}
+
+/* Toggle Switch */
+.toggle-switch {
+    position: relative;
+    width: 50px;
+    height: 24px;
+    background: #ccc;
+    border-radius: 24px;
+    cursor: pointer;
+}
+.toggle-switch::before {
+    content: "";
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    background: white;
+    border-radius: 50%;
+    top: 1px;
+    left: 1px;
+    transition: 0.2s;
+}
+.toggle-switch.active { background: #26a69a; }
+.toggle-switch.active::before { left: 27px; }
+
+/* ==========================
+   RESPONSIVE DESIGN
+========================== */
+@media (min-width: 768px) {
+    h1 { font-size: 1.6em; }
+    .details { font-size: 0.9em; width: 70%; }
+    .tabs { width: 70%; max-width: 700px; }
+    .container { width: 70%; padding: 35px 30px; max-width: 700px; }
+    input[type="password"] { width: 90%; font-size: 1.1em; }
+    .file-item { padding: 14px 18px; }
+    button.process-btn { font-size: 1.1em; padding: 16px; }
+}
+
+@media (min-width: 1024px) {
+    .header { width: 70%; height: 60px; padding: 0 25px; }
+    h1 { font-size: 1.8em; }
+    .details { font-size: 1em; width: 55%; }
+    .tabs { width: 60%; max-width: 750px; }
+    .tab { padding: 16px 0; font-size: 1.05em; }
+    .container { width: 55%; max-width: 750px; padding: 40px 35px; }
+    input[type="password"] { width: 85%; font-size: 1.15em; }
+    #autoStatus { font-size: 1em; }
+    .file-item { padding: 16px 20px; }
+    button.process-btn { font-size: 1.15em; padding: 18px; }
+    #settingsPanel .inner { max-width: 350px; padding: 20px; }
+}
